@@ -426,7 +426,7 @@ const AirwaysRouteBooking = () => {
       style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}
     >
       {/* Immersive Hero Section */}
-      <div className="relative h-[45vh] w-full overflow-hidden">
+      <div className="relative h-[40vh] sm:h-[45vh] min-h-[300px] w-full overflow-hidden">
         <img src={heroImage} alt="Helicopter" className="h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-[#F8FAFC]" />
         
@@ -454,7 +454,7 @@ const AirwaysRouteBooking = () => {
              animate={{ opacity: 1, y: 0 }}
            >
               <p className="text-sky-300 text-[10px] font-black uppercase tracking-[0.3em]">Exclusive Route</p>
-              <h1 className="text-white text-4xl font-['Outfit'] font-extrabold mt-2 leading-tight drop-shadow-2xl">{route.routeName}</h1>
+              <h1 className="text-white text-2xl sm:text-4xl font-['Outfit'] font-extrabold mt-2 leading-tight drop-shadow-2xl">{route.routeName}</h1>
               <div className="mt-4 flex items-center gap-3">
                  <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/10">
                     <PlaneTakeoff size={12} className="text-sky-300" />
@@ -508,14 +508,14 @@ const AirwaysRouteBooking = () => {
             >
               {/* Boarding Pass Style Card */}
               <div className="group relative overflow-hidden rounded-[40px] bg-white border border-slate-100 shadow-[0_32px_64px_-12px_rgba(15,23,42,0.1)] transition-all hover:shadow-[0_48px_80px_-16px_rgba(15,23,42,0.12)]">
-                 <div className="p-8">
-                    <div className="flex items-center justify-between mb-8">
-                       <div className="space-y-1">
+                 <div className="p-6 sm:p-8">
+                    <div className="flex flex-col sm:flex-row items-center justify-between gap-6 sm:gap-4 mb-8">
+                       <div className="text-center sm:text-left space-y-1">
                           <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Origin</p>
-                          <h3 className="text-3xl font-['Outfit'] font-black text-slate-950">{route.originAirport}</h3>
+                          <h3 className="text-2xl sm:text-3xl font-['Outfit'] font-black text-slate-950 leading-tight">{route.originAirport}</h3>
                           <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">{formatTimeLabel(route.departureTime)}</p>
                        </div>
-                       <div className="flex flex-col items-center gap-3">
+                       <div className="flex flex-col items-center gap-2 my-2 sm:my-0">
                           <div className="px-4 py-1.5 rounded-full bg-sky-50 text-sky-600 text-[10px] font-black uppercase tracking-widest">
                              {route.durationMinutes}m Flight
                           </div>
@@ -523,21 +523,21 @@ const AirwaysRouteBooking = () => {
                              <div className="h-1.5 w-1.5 rounded-full bg-slate-200" />
                              <div className="h-px flex-1 bg-slate-100" />
                              <div className="p-2 rounded-xl bg-slate-50 text-sky-500 group-hover:rotate-12 transition-transform duration-500">
-                                <PlaneTakeoff size={18} />
+                                <PlaneTakeoff size={18} className="rotate-90 sm:rotate-0" />
                              </div>
                              <div className="h-px flex-1 bg-slate-100" />
                              <div className="h-1.5 w-1.5 rounded-full bg-slate-200" />
                           </div>
                           <p className="text-[9px] font-black text-emerald-600 uppercase tracking-widest">Direct</p>
                        </div>
-                       <div className="text-right space-y-1">
+                       <div className="text-center sm:text-right space-y-1">
                           <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Destination</p>
-                          <h3 className="text-3xl font-['Outfit'] font-black text-slate-950">{route.destinationAirport}</h3>
+                          <h3 className="text-2xl sm:text-3xl font-['Outfit'] font-black text-slate-950 leading-tight">{route.destinationAirport}</h3>
                           <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">{formatTimeLabel(route.arrivalTime)}</p>
                        </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                        <div className="space-y-4">
                           <div className="relative">
                             <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1 mb-2 block">Travel Date</label>
@@ -574,19 +574,19 @@ const AirwaysRouteBooking = () => {
                  </div>
 
                  {/* Operator Bar */}
-                 <div className="bg-slate-50 px-8 py-5 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                       <div className="h-10 w-10 rounded-xl bg-white border border-slate-100 flex items-center justify-center text-slate-400 overflow-hidden">
+                 <div className="bg-slate-50 px-6 sm:px-8 py-5 flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-3 min-w-0">
+                       <div className="h-10 w-10 rounded-xl bg-white border border-slate-100 flex items-center justify-center text-slate-400 overflow-hidden shrink-0">
                           {selectedAirway?.image ? <img src={selectedAirway.image} className="h-full w-full object-cover" /> : <PlaneTakeoff size={18} />}
                        </div>
-                       <div>
+                       <div className="min-w-0">
                           <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Operator</p>
-                          <p className="text-[11px] font-black text-slate-950">{selectedAirway?.airlineName || 'Premium Heli'}</p>
+                          <p className="text-[11px] font-black text-slate-950 truncate">{selectedAirway?.airlineName || 'Premium Heli'}</p>
                        </div>
                     </div>
-                    <div className="text-right">
+                    <div className="text-right shrink-0">
                        <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Per Seat</p>
-                       <p className="text-base font-black text-sky-600">{formatCurrency(selectedAirway?.basePrice)}</p>
+                       <p className="text-sm sm:text-base font-black text-sky-600">{formatCurrency(selectedAirway?.basePrice)}</p>
                     </div>
                  </div>
               </div>
@@ -640,7 +640,7 @@ const AirwaysRouteBooking = () => {
               className="space-y-6"
             >
               {/* Contact Information */}
-              <div className="rounded-[40px] bg-white border border-slate-100 p-8 shadow-sm space-y-6">
+              <div className="rounded-[40px] bg-white border border-slate-100 p-5 sm:p-8 shadow-sm space-y-6">
                 <div className="flex items-center gap-3">
                    <div className="h-12 w-12 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center">
                       <UserRound size={22} />
@@ -664,7 +664,7 @@ const AirwaysRouteBooking = () => {
                          />
                       </div>
                    </div>
-                   <div className="grid grid-cols-2 gap-4">
+                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
                          <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Phone</label>
                          <div className="relative">
@@ -694,7 +694,7 @@ const AirwaysRouteBooking = () => {
               </div>
 
               {/* Passenger Roster */}
-              <div className="rounded-[40px] bg-white border border-slate-100 p-8 shadow-sm space-y-6">
+              <div className="rounded-[40px] bg-white border border-slate-100 p-5 sm:p-8 shadow-sm space-y-6">
                  <div className="flex items-center gap-3">
                     <div className="h-12 w-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
                        <Users size={22} />
@@ -707,37 +707,37 @@ const AirwaysRouteBooking = () => {
 
                  <div className="space-y-3">
                     {passengerNames.map((name, idx) => (
-                      <motion.div 
-                        key={idx}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: idx * 0.1 }}
-                        className="relative"
-                      >
-                         <div className="absolute left-4 top-1/2 -translate-y-1/2 h-7 w-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-[10px] font-black">
-                            {idx + 1}
-                         </div>
-                         <input 
-                           value={name}
-                           onChange={(e) => setPassengerName(idx, e.target.value)}
-                           placeholder={`Passenger ${idx + 1} Full Name`}
-                           className="w-full bg-slate-50 rounded-2xl pl-14 pr-4 py-4 text-sm font-black text-slate-950 outline-none border border-transparent focus:border-emerald-200 transition-all shadow-inner"
-                         />
-                      </motion.div>
+                       <motion.div 
+                         key={idx}
+                         initial={{ opacity: 0, y: 10 }}
+                         animate={{ opacity: 1, y: 0 }}
+                         transition={{ delay: idx * 0.1 }}
+                         className="relative"
+                       >
+                          <div className="absolute left-4 top-1/2 -translate-y-1/2 h-7 w-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-[10px] font-black">
+                             {idx + 1}
+                          </div>
+                          <input 
+                            value={name}
+                            onChange={(e) => setPassengerName(idx, e.target.value)}
+                            placeholder={`Passenger ${idx + 1} Full Name`}
+                            className="w-full bg-slate-50 rounded-2xl pl-14 pr-4 py-4 text-sm font-black text-slate-950 outline-none border border-transparent focus:border-emerald-200 transition-all shadow-inner"
+                          />
+                       </motion.div>
                     ))}
                  </div>
               </div>
 
-              <div className="flex gap-4">
+              <div className="flex gap-3 sm:gap-4">
                  <button 
                    onClick={prevStep}
-                   className="h-[64px] px-8 rounded-[28px] bg-white border border-slate-100 text-slate-900 font-black uppercase tracking-widest active:scale-95 transition-all shadow-sm"
+                   className="h-[64px] px-6 sm:px-8 rounded-[28px] bg-white border border-slate-100 text-slate-900 font-black text-xs sm:text-sm uppercase tracking-widest active:scale-95 transition-all shadow-sm shrink-0"
                  >
                     Back
                  </button>
                  <button
                    onClick={nextStep}
-                   className="flex-1 h-[64px] rounded-[28px] bg-slate-950 text-white font-black uppercase tracking-widest active:scale-95 transition-all shadow-2xl shadow-slate-950/20"
+                   className="flex-1 h-[64px] rounded-[28px] bg-slate-950 text-white font-black text-xs sm:text-sm uppercase tracking-widest active:scale-95 transition-all shadow-2xl shadow-slate-950/20"
                  >
                     Next Step
                  </button>
@@ -754,7 +754,7 @@ const AirwaysRouteBooking = () => {
               className="space-y-6"
             >
               {/* Fare Summary Card */}
-              <div className="rounded-[40px] bg-white border border-slate-100 p-8 shadow-sm space-y-8">
+              <div className="rounded-[40px] bg-white border border-slate-100 p-5 sm:p-8 shadow-sm space-y-8">
                  <div className="flex items-center justify-between">
                     <h3 className="text-base font-black text-slate-950 uppercase tracking-widest">Fare Summary</h3>
                     <div className="h-8 w-8 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
@@ -778,12 +778,12 @@ const AirwaysRouteBooking = () => {
                        <span className="text-slate-950">{formatCurrency(serviceTaxAmount)}</span>
                     </div>
                     <div className="h-px bg-slate-50" />
-                    <div className="flex justify-between items-end">
+                    <div className="flex flex-col sm:flex-row gap-4 sm:gap-0 justify-between items-start sm:items-end">
                        <div>
                           <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Total Payable</p>
-                          <p className="text-3xl font-['Outfit'] font-black text-slate-950 mt-1">{formatCurrency(totalFare)}</p>
+                          <p className="text-2xl sm:text-3xl font-['Outfit'] font-black text-slate-950 mt-1">{formatCurrency(totalFare)}</p>
                        </div>
-                       <div className="px-4 py-2 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center gap-2">
+                       <div className="px-4 py-2 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center gap-2 shrink-0">
                           <ShieldCheck size={14} className="text-emerald-600" />
                           <span className="text-[10px] font-black text-emerald-700 uppercase tracking-widest">Price Secured</span>
                        </div>
@@ -808,17 +808,17 @@ const AirwaysRouteBooking = () => {
                  <PlaneTakeoff size={100} className="absolute -right-8 -bottom-8 text-white/5 rotate-12" />
               </div>
 
-              <div className="flex gap-4">
+              <div className="flex gap-3 sm:gap-4">
                  <button 
                    onClick={prevStep}
-                   className="h-[64px] px-8 rounded-[28px] bg-white border border-slate-100 text-slate-900 font-black uppercase tracking-widest active:scale-95 transition-all shadow-sm"
+                   className="h-[64px] px-6 sm:px-8 rounded-[28px] bg-white border border-slate-100 text-slate-900 font-black text-xs sm:text-sm uppercase tracking-widest active:scale-95 transition-all shadow-sm shrink-0"
                  >
                     Back
                  </button>
                  <button
                    onClick={handleSubmit}
                    disabled={submitting || !activePaymentGateway}
-                   className="flex-1 h-[64px] relative overflow-hidden rounded-[28px] bg-slate-950 text-white font-black uppercase tracking-widest active:scale-95 transition-all shadow-2xl shadow-slate-950/20 disabled:opacity-50"
+                   className="flex-1 h-[64px] relative overflow-hidden rounded-[28px] bg-slate-950 text-white font-black text-xs sm:text-sm uppercase tracking-widest active:scale-95 transition-all shadow-2xl shadow-slate-950/20 disabled:opacity-50"
                  >
                     <div className="relative z-10 flex items-center justify-center gap-3">
                        {submitting ? (
